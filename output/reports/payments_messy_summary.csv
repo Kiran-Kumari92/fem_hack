@@ -1,0 +1,15 @@
+section,name,before,after,detail
+issue,Records with blanks,0,8,Left blank by design / Unresolved
+issue,Text amounts ('1500 PKR'),30,0,Corrected / Resolved
+issue,Invalid / extreme prices,8,0,Blanked + flagged / Flagged (blank)
+issue,Inconsistent text / areas,50,0,Corrected / Resolved
+operation,Text Normalization,,,"corrected=50, removed=0, flagged=0"
+operation,Area Name Standardization,,,"corrected=0, removed=0, flagged=0"
+operation,Date Normalization,,,"corrected=0, removed=0, flagged=0"
+operation,Price Conversion & Validation,,,"corrected=30, removed=0, flagged=8"
+operation,Duplicate Removal,,,"corrected=0, removed=0, flagged=0"
+operation,Missing & Invalid Value Handling,,,"corrected=0, removed=0, flagged=8"
+summary,rows,5088,5088,
+summary,missing_cells,0,8,
+summary,clean_records,5000,5080,
+summary,quality_score_%,98.3,99.8,

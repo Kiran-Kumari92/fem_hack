@@ -1,0 +1,14 @@
+section,name,before,after,detail
+issue,Duplicate rows,24,0,Removed / Resolved
+issue,Records with blanks,42,40,Left blank by design / Unresolved
+issue,Inconsistent text / areas,72,0,Corrected / Resolved
+operation,Text Normalization,,,"corrected=0, removed=0, flagged=0"
+operation,Area Name Standardization,,,"corrected=72, removed=0, flagged=0"
+operation,Date Normalization,,,"corrected=0, removed=0, flagged=0"
+operation,Price Conversion & Validation,,,"corrected=0, removed=0, flagged=0"
+operation,Duplicate Removal,,,"corrected=0, removed=25, flagged=0"
+operation,Missing & Invalid Value Handling,,,"corrected=0, removed=0, flagged=40"
+summary,rows,1225,1200,
+summary,missing_cells,42,40,
+summary,clean_records,1093,1160,
+summary,quality_score_%,89.2,96.7,

@@ -1,0 +1,226 @@
+[
+  {
+    "id": "test_01_loads_and_cleans",
+    "group": "TestNormalData",
+    "scenario": "load bookings_messy.csv and run all 6 operations",
+    "expected": "8133 -> 8073 rows, 6 operations logged.",
+    "actual": "8133 rows -> 8073 rows; 6 operations ran",
+    "status": "PASS"
+  },
+  {
+    "id": "test_02_original_untouched",
+    "group": "TestNormalData",
+    "scenario": "compare raw data before/after pipeline",
+    "expected": "original DataFrame identical.",
+    "actual": "raw DataFrame is identical to its pre-cleaning copy",
+    "status": "PASS"
+  },
+  {
+    "id": "test_03_duplicates_removed",
+    "group": "TestNormalData",
+    "scenario": "60 planted duplicate rows",
+    "expected": "60 removed, none left.",
+    "actual": "removed=60; duplicates left=0",
+    "status": "PASS"
+  },
+  {
+    "id": "test_04_dates_are_iso",
+    "group": "TestNormalData",
+    "scenario": "402 booked_at values in DD/MM/YYYY",
+    "expected": "every booked_at matches YYYY-MM-DD HH:MM:SS.",
+    "actual": "all booked_at values are ISO formatted (402 converted)",
+    "status": "PASS"
+  },
+  {
+    "id": "test_05_status_standardised",
+    "group": "TestNormalData",
+    "scenario": "lowercase 'completed', 'no-show' ...",
+    "expected": "exactly 5 canonical statuses.",
+    "actual": "statuses = ['Cancelled', 'Completed', 'In Progress', 'No-show', 'Pending']",
+    "status": "PASS"
+  },
+  {
+    "id": "test_06_no_invented_prices",
+    "group": "TestNormalData",
+    "scenario": "149 blank prices",
+    "expected": "they stay blank (never imputed); invalid prices blanked + flagged.",
+    "actual": "blank prices 149 -> 178; all remaining prices > 0; max=24940",
+    "status": "PASS"
+  },
+  {
+    "id": "test_07_report_consistent",
+    "group": "TestNormalData",
+    "scenario": "build before/after report",
+    "expected": "score rises, rows match, issues listed.",
+    "actual": "quality score 91.1% -> 97.5%; 6 issue types",
+    "status": "PASS"
+  },
+  {
+    "id": "test_08_idempotent",
+    "group": "TestNormalData",
+    "scenario": "clean the already-cleaned data again",
+    "expected": "nothing left to correct or remove.",
+    "actual": "second pass: 0 removed, 0 corrected",
+    "status": "PASS"
+  },
+  {
+    "id": "test_09_exports_and_charts",
+    "group": "TestNormalData",
+    "scenario": "export CSV/JSON/ZIP and draw PNG charts",
+    "expected": "non-empty bytes, >= 3 PNGs (valid PNG header).",
+    "actual": "4 PNG charts; zip=320,002 bytes",
+    "status": "PASS"
+  },
+  {
+    "id": "test_10_invalid_dates_blank_and_flagged",
+    "group": "TestInvalidData",
+    "scenario": "'31/02/2026', 'not a date'",
+    "expected": "blanked, flagged invalid_date, valid DD/MM converted.",
+    "actual": "2 invalid dates -> blank + flagged; '05/01/2026 09:30' -> '2026-01-05 09:30:00'",
+    "status": "PASS"
+  },
+  {
+    "id": "test_11_price_cleaning",
+    "group": "TestInvalidData",
+    "scenario": "'1,500 PKR', 'Rs. 3000', '-5', 'abc', 9999999, blank",
+    "expected": "1500 & 3000 numeric; bad ones blank + flagged; blank stays blank.",
+    "actual": "prices -> [1500, <NA>, <NA>, <NA>, <NA>, 2500, 3000]",
+    "status": "PASS"
+  },
+  {
+    "id": "test_12_area_not_wrongly_merged",
+    "group": "TestInvalidData",
+    "scenario": "'NORTH NAZIMABAD' vs 'Nazimabad'",
+    "expected": "stay two different areas; spacing/case fixed.",
+    "actual": "areas -> ['Clifton', 'North Nazimabad', 'Nazimabad', 'Gulshan-e-Iqbal']",
+    "status": "PASS"
+  },
+  {
+    "id": "test_13_orphan_id_flagged_not_dropped",
+    "group": "TestInvalidData",
+    "scenario": "customer_id C99999 not in customers table",
+    "expected": "row kept and flagged orphan_id.",
+    "actual": "orphan row kept; dq_flags = invalid_date:booked_at; price_unreadable:quoted_price_pkr; missing:booked_at; missing:quoted_price_pkr; orphan_id:customer_id",
+    "status": "PASS"
+  },
+  {
+    "id": "test_14_status_variants_merged",
+    "group": "TestInvalidData",
+    "scenario": "completed/Completed/COMPLETED, no-show/No-show",
+    "expected": "one spelling each.",
+    "actual": "status values = ['Pending', 'completed', 'no-show']",
+    "status": "PASS"
+  },
+  {
+    "id": "test_15_text_amount_in_payments",
+    "group": "TestInvalidData",
+    "scenario": "real payments_messy.csv has '1570 PKR' style text",
+    "expected": "all amounts numeric after cleaning.",
+    "actual": "payments: 30 text amounts converted; methods=6",
+    "status": "PASS"
+  },
+  {
+    "id": "test_16_customers_areas",
+    "group": "TestInvalidData",
+    "scenario": "real customers_messy.csv (38 area spellings, KHI city)",
+    "expected": "12 areas, 1 city, 1200 customers.",
+    "actual": "areas 38 -> 12; cities 2 -> 1; rows 1225 -> 1200",
+    "status": "PASS"
+  },
+  {
+    "id": "test_17_missing_file",
+    "group": "TestEdgeCases",
+    "scenario": "path does not exist",
+    "expected": "DataLoadError with a clear message (no crash).",
+    "actual": "DataLoadError: File not found: no\\such\\file.csv",
+    "status": "PASS"
+  },
+  {
+    "id": "test_18_empty_inputs",
+    "group": "TestEdgeCases",
+    "scenario": "empty bytes, header-only CSV, empty DataFrame",
+    "expected": "controlled errors.",
+    "actual": "empty bytes / header-only CSV -> DataLoadError; empty DataFrame -> ValueError",
+    "status": "PASS"
+  },
+  {
+    "id": "test_19_wrong_extension_and_binary",
+    "group": "TestEdgeCases",
+    "scenario": ".txt path and binary garbage",
+    "expected": "readable error.",
+    "actual": "non-CSV extension and undecodable bytes both raise DataLoadError",
+    "status": "PASS"
+  },
+  {
+    "id": "test_20_unexpected_columns",
+    "group": "TestEdgeCases",
+    "scenario": "dataset with no date/price/area columns",
+    "expected": "pipeline still runs; nothing invented.",
+    "actual": "columns unchanged ['foo', 'bar']; rows 3 -> 2",
+    "status": "PASS"
+  },
+  {
+    "id": "test_21_no_operation_selected",
+    "group": "TestEdgeCases",
+    "scenario": "user unticks every operation",
+    "expected": "ValueError with a friendly message.",
+    "actual": "ValueError('Select at least one cleaning operation.')",
+    "status": "PASS"
+  },
+  {
+    "id": "test_22_invalid_menu_input",
+    "group": "TestEdgeCases",
+    "scenario": "typing 'abc', '9', '' in the text menu",
+    "expected": "all rejected; menu never crashes.",
+    "actual": "menu rejected 'abc' and '9', asked to load data first, reported 'File not found', exited cleanly",
+    "status": "PASS"
+  },
+  {
+    "id": "test_23_sparse_text_amount_unreadable",
+    "group": "TestEdgeCases",
+    "scenario": "all prices non-numeric",
+    "expected": "all blank + flagged, no exception.",
+    "actual": "both unreadable prices blanked and flagged",
+    "status": "PASS"
+  },
+  {
+    "id": "test_24_empty_state_every_page",
+    "group": "TestDashboard",
+    "scenario": "open the app with no dataset and visit all 7 pages",
+    "expected": "no exceptions; empty-state shown.",
+    "actual": "7 pages rendered with no dataset and 0 exceptions",
+    "status": "PASS"
+  },
+  {
+    "id": "test_25_load_clean_and_browse",
+    "group": "TestDashboard",
+    "scenario": "load sample, press CLEAN DATA with all operations, visit all pages",
+    "expected": "8133 -> 8073 rows, 0 exceptions.",
+    "actual": "rows 8133 -> 8073; quality 91.1% -> 97.5%; 7 pages OK",
+    "status": "PASS"
+  },
+  {
+    "id": "test_26_partial_operations_and_reset",
+    "group": "TestDashboard",
+    "scenario": "untick all but duplicate removal, clean, then reset",
+    "expected": "only 60 rows removed; reset clears results.",
+    "actual": "only 'Duplicate Removal' ran (1 log, 8073 rows); reset cleared clean_df",
+    "status": "PASS"
+  },
+  {
+    "id": "test_27_export_center_enables_downloads",
+    "group": "TestDashboard",
+    "scenario": "after cleaning press 'Generate all outputs'",
+    "expected": "report, charts and ZIP bytes exist in state.",
+    "actual": "report files=2, charts=4, zip=485,585 bytes",
+    "status": "PASS"
+  },
+  {
+    "id": "test_28_state_survives_navigation",
+    "group": "TestDashboard",
+    "scenario": "clean, then switch between pages",
+    "expected": "cleaning results are kept in session state.",
+    "actual": "cleaning results survived navigation between pages",
+    "status": "PASS"
+  }
+]

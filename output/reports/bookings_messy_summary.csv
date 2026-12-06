@@ -1,0 +1,17 @@
+section,name,before,after,detail
+issue,Duplicate rows,60,0,Removed / Resolved
+issue,Records with blanks,149,178,Left blank by design / Unresolved
+issue,Mixed date formats,402,0,Corrected / Resolved
+issue,Invalid / extreme prices,30,0,Blanked + flagged / Flagged (blank)
+issue,Inconsistent text / areas,81,0,Corrected / Resolved
+issue,Orphan IDs,26,25,Flagged only / Unresolved
+operation,Text Normalization,,,"corrected=81, removed=0, flagged=0"
+operation,Area Name Standardization,,,"corrected=0, removed=0, flagged=0"
+operation,Date Normalization,,,"corrected=402, removed=0, flagged=0"
+operation,Price Conversion & Validation,,,"corrected=0, removed=0, flagged=30"
+operation,Duplicate Removal,,,"corrected=0, removed=60, flagged=0"
+operation,Missing & Invalid Value Handling,,,"corrected=0, removed=0, flagged=202"
+summary,rows,8133,8073,
+summary,missing_cells,149,178,
+summary,clean_records,7406,7871,
+summary,quality_score_%,91.1,97.5,

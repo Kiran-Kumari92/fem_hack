@@ -1,0 +1,168 @@
+{
+  "generated_at": "2026-12-06 14:54:25",
+  "dataset_name": "customers_messy.csv",
+  "note": "Synthetic Sahulat competition data. Missing values are never invented.",
+  "original": {
+    "rows": 1225,
+    "columns": 9,
+    "missing_cells": 42,
+    "issue_records": {
+      "duplicate_rows": 24,
+      "missing_values": 42,
+      "mixed_date_formats": 0,
+      "invalid_dates": 0,
+      "text_amounts": 0,
+      "invalid_prices": 0,
+      "inconsistent_text": 72,
+      "orphan_ids": 0
+    },
+    "records_with_issues": 132,
+    "clean_records": 1093,
+    "quality_score": 89.2
+  },
+  "cleaned": {
+    "rows": 1200,
+    "columns": 9,
+    "missing_cells": 40,
+    "issue_records": {
+      "duplicate_rows": 0,
+      "missing_values": 40,
+      "mixed_date_formats": 0,
+      "invalid_dates": 0,
+      "text_amounts": 0,
+      "invalid_prices": 0,
+      "inconsistent_text": 0,
+      "orphan_ids": 0
+    },
+    "records_with_issues": 40,
+    "clean_records": 1160,
+    "quality_score": 96.7
+  },
+  "issues": [
+    {
+      "key": "duplicate_rows",
+      "issue": "Duplicate rows",
+      "before": 24,
+      "after": 0,
+      "treatment": "Removed",
+      "status": "Resolved"
+    },
+    {
+      "key": "missing_values",
+      "issue": "Records with blanks",
+      "before": 42,
+      "after": 40,
+      "treatment": "Left blank by design",
+      "status": "Unresolved"
+    },
+    {
+      "key": "inconsistent_text",
+      "issue": "Inconsistent text / areas",
+      "before": 72,
+      "after": 0,
+      "treatment": "Corrected",
+      "status": "Resolved"
+    }
+  ],
+  "operations": [
+    {
+      "name": "Text Normalization",
+      "corrected": 0,
+      "removed": 0,
+      "flagged": 0,
+      "affected": 0,
+      "description": "Trims spaces and merges spelling/case variants in categorical columns (e.g. 'completed' -> 'Completed', 'jazz cash' -> 'JazzCash')."
+    },
+    {
+      "name": "Area Name Standardization",
+      "corrected": 72,
+      "removed": 0,
+      "flagged": 0,
+      "affected": 72,
+      "description": "Fixes spacing, capitalisation and spelling of known area/city names using a mapping dictionary. Different areas (e.g. Nazimabad vs North Nazimabad) are never merged."
+    },
+    {
+      "name": "Date Normalization",
+      "corrected": 0,
+      "removed": 0,
+      "flagged": 0,
+      "affected": 0,
+      "description": "Detects mixed formats (e.g. 28/05/2026 19:45), assumes day-first, and rewrites every valid date as YYYY-MM-DD. Unreadable dates are blanked and flagged, not guessed."
+    },
+    {
+      "name": "Price Conversion & Validation",
+      "corrected": 0,
+      "removed": 0,
+      "flagged": 0,
+      "affected": 0,
+      "description": "Strips 'PKR', 'Rs', commas and converts amounts to numbers. Negative, zero and absurd values (above Q3 + 10 x IQR) are blanked and flagged - never replaced by a guess."
+    },
+    {
+      "name": "Duplicate Removal",
+      "corrected": 0,
+      "removed": 25,
+      "flagged": 0,
+      "affected": 25,
+      "description": "Finds rows that are identical in every column (after the steps above normalised them) and keeps only the first copy."
+    },
+    {
+      "name": "Missing & Invalid Value Handling",
+      "corrected": 0,
+      "removed": 0,
+      "flagged": 40,
+      "affected": 40,
+      "description": "Rule: no imputation. Blank values and IDs that do not exist in the reference tables stay as they are and the row is flagged in the 'dq_flags' column for follow-up."
+    }
+  ],
+  "totals": {
+    "corrected_values": 72,
+    "records_removed": 25,
+    "values_flagged": 40,
+    "operations_performed": 6
+  },
+  "missing_by_column": {
+    "customer_id": {
+      "before": 0,
+      "after": 0
+    },
+    "full_name": {
+      "before": 0,
+      "after": 0
+    },
+    "gender": {
+      "before": 0,
+      "after": 0
+    },
+    "email": {
+      "before": 42,
+      "after": 40
+    },
+    "phone": {
+      "before": 0,
+      "after": 0
+    },
+    "area": {
+      "before": 0,
+      "after": 0
+    },
+    "city": {
+      "before": 0,
+      "after": 0
+    },
+    "signup_date": {
+      "before": 0,
+      "after": 0
+    },
+    "preferred_language": {
+      "before": 0,
+      "after": 0
+    }
+  },
+  "flagged_records": 40,
+  "insights": [
+    "132 of 1,225 records (10.8%) had at least one data-quality issue; after cleaning 40 of 1,200 remain (blank or unmatched values that cannot be fixed without guessing).",
+    "25 duplicate rows were removed, leaving 1,200 unique records.",
+    "'email' has the most blanks after cleaning (40); they were kept blank on purpose.",
+    "Data-quality score moved from 89.2% to 96.7% (share of records with no outstanding issue)."
+  ]
+}

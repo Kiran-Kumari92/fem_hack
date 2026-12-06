@@ -1,0 +1,165 @@
+{
+  "generated_at": "2026-12-06 14:54:26",
+  "dataset_name": "payments_messy.csv",
+  "note": "Synthetic Sahulat competition data. Missing values are never invented.",
+  "original": {
+    "rows": 5088,
+    "columns": 6,
+    "missing_cells": 0,
+    "issue_records": {
+      "duplicate_rows": 0,
+      "missing_values": 0,
+      "mixed_date_formats": 0,
+      "invalid_dates": 0,
+      "text_amounts": 30,
+      "invalid_prices": 8,
+      "inconsistent_text": 50,
+      "orphan_ids": 0
+    },
+    "records_with_issues": 88,
+    "clean_records": 5000,
+    "quality_score": 98.3
+  },
+  "cleaned": {
+    "rows": 5088,
+    "columns": 6,
+    "missing_cells": 8,
+    "issue_records": {
+      "duplicate_rows": 0,
+      "missing_values": 8,
+      "mixed_date_formats": 0,
+      "invalid_dates": 0,
+      "text_amounts": 0,
+      "invalid_prices": 0,
+      "inconsistent_text": 0,
+      "orphan_ids": 0
+    },
+    "records_with_issues": 8,
+    "clean_records": 5080,
+    "quality_score": 99.8
+  },
+  "issues": [
+    {
+      "key": "missing_values",
+      "issue": "Records with blanks",
+      "before": 0,
+      "after": 8,
+      "treatment": "Left blank by design",
+      "status": "Unresolved"
+    },
+    {
+      "key": "text_amounts",
+      "issue": "Text amounts ('1500 PKR')",
+      "before": 30,
+      "after": 0,
+      "treatment": "Corrected",
+      "status": "Resolved"
+    },
+    {
+      "key": "invalid_prices",
+      "issue": "Invalid / extreme prices",
+      "before": 8,
+      "after": 0,
+      "treatment": "Blanked + flagged",
+      "status": "Flagged (blank)"
+    },
+    {
+      "key": "inconsistent_text",
+      "issue": "Inconsistent text / areas",
+      "before": 50,
+      "after": 0,
+      "treatment": "Corrected",
+      "status": "Resolved"
+    }
+  ],
+  "operations": [
+    {
+      "name": "Text Normalization",
+      "corrected": 50,
+      "removed": 0,
+      "flagged": 0,
+      "affected": 50,
+      "description": "Trims spaces and merges spelling/case variants in categorical columns (e.g. 'completed' -> 'Completed', 'jazz cash' -> 'JazzCash')."
+    },
+    {
+      "name": "Area Name Standardization",
+      "corrected": 0,
+      "removed": 0,
+      "flagged": 0,
+      "affected": 0,
+      "description": "Fixes spacing, capitalisation and spelling of known area/city names using a mapping dictionary. Different areas (e.g. Nazimabad vs North Nazimabad) are never merged."
+    },
+    {
+      "name": "Date Normalization",
+      "corrected": 0,
+      "removed": 0,
+      "flagged": 0,
+      "affected": 0,
+      "description": "Detects mixed formats (e.g. 28/05/2026 19:45), assumes day-first, and rewrites every valid date as YYYY-MM-DD. Unreadable dates are blanked and flagged, not guessed."
+    },
+    {
+      "name": "Price Conversion & Validation",
+      "corrected": 30,
+      "removed": 0,
+      "flagged": 8,
+      "affected": 38,
+      "description": "Strips 'PKR', 'Rs', commas and converts amounts to numbers. Negative, zero and absurd values (above Q3 + 10 x IQR) are blanked and flagged - never replaced by a guess."
+    },
+    {
+      "name": "Duplicate Removal",
+      "corrected": 0,
+      "removed": 0,
+      "flagged": 0,
+      "affected": 0,
+      "description": "Finds rows that are identical in every column (after the steps above normalised them) and keeps only the first copy."
+    },
+    {
+      "name": "Missing & Invalid Value Handling",
+      "corrected": 0,
+      "removed": 0,
+      "flagged": 8,
+      "affected": 8,
+      "description": "Rule: no imputation. Blank values and IDs that do not exist in the reference tables stay as they are and the row is flagged in the 'dq_flags' column for follow-up."
+    }
+  ],
+  "totals": {
+    "corrected_values": 80,
+    "records_removed": 0,
+    "values_flagged": 16,
+    "operations_performed": 6
+  },
+  "missing_by_column": {
+    "payment_id": {
+      "before": 0,
+      "after": 0
+    },
+    "booking_id": {
+      "before": 0,
+      "after": 0
+    },
+    "method": {
+      "before": 0,
+      "after": 0
+    },
+    "amount_pkr": {
+      "before": 0,
+      "after": 8
+    },
+    "paid_at": {
+      "before": 0,
+      "after": 0
+    },
+    "is_flagged_fraud": {
+      "before": 0,
+      "after": 0
+    }
+  },
+  "flagged_records": 8,
+  "insights": [
+    "88 of 5,088 records (1.7%) had at least one data-quality issue; after cleaning 8 of 5,088 remain (blank or unmatched values that cannot be fixed without guessing).",
+    "8 invalid prices (0 not positive, 8 extreme) were blanked and flagged - not replaced with guesses.",
+    "30 text amounts such as '1500 PKR' were converted to numbers.",
+    "'amount_pkr' has the most blanks after cleaning (8); they were kept blank on purpose.",
+    "Data-quality score moved from 98.3% to 99.8% (share of records with no outstanding issue)."
+  ]
+}
