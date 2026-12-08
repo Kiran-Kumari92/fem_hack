@@ -68,7 +68,7 @@
     "group": "TestNormalData",
     "scenario": "export CSV/JSON/ZIP and draw PNG charts",
     "expected": "non-empty bytes, >= 3 PNGs (valid PNG header).",
-    "actual": "4 PNG charts; zip=320,002 bytes",
+    "actual": "4 PNG charts; zip=348,595 bytes",
     "status": "PASS"
   },
   {
@@ -132,7 +132,7 @@
     "group": "TestEdgeCases",
     "scenario": "path does not exist",
     "expected": "DataLoadError with a clear message (no crash).",
-    "actual": "DataLoadError: File not found: no\\such\\file.csv",
+    "actual": "DataLoadError: File not found: no/such/file.csv",
     "status": "PASS"
   },
   {
@@ -212,7 +212,7 @@
     "group": "TestDashboard",
     "scenario": "after cleaning press 'Generate all outputs'",
     "expected": "report, charts and ZIP bytes exist in state.",
-    "actual": "report files=2, charts=4, zip=485,585 bytes",
+    "actual": "report files=2, charts=4, zip=511,969 bytes",
     "status": "PASS"
   },
   {
